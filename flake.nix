@@ -15,8 +15,8 @@
   };
 
   inputs = {
-    flake-utils.url = github:numtide/flake-utils;
-    haskellNix.url = github:input-output-hk/haskell.nix;
+    flake-utils.url = "github:numtide/flake-utils";
+    haskellNix.url = "github:input-output-hk/haskell.nix";
     nixpkgs.follows = "haskellNix/nixpkgs-unstable";
   };
 
