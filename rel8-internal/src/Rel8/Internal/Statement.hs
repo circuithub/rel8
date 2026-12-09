@@ -16,6 +16,7 @@ module Rel8.Internal.Statement
   , statementReturning
   , statementNoReturning
   , ppDecodeStatement
+  , renderSql
   )
 where
 
@@ -39,6 +40,10 @@ import qualified Opaleye.Internal.Tag as Opaleye
 -- pretty
 import Text.PrettyPrint
   ( Doc
+  , Mode (LeftMode)
+  , Style (mode)
+  , renderStyle
+  , style
   , (<+>)
   , ($$)
   , comma
@@ -311,3 +316,8 @@ ppAlias Binding {relation, columns = mcolumns} = case mcolumns of
 
 unsnoc :: [a] -> Maybe ([a], a)
 unsnoc = foldr (\x -> Just . maybe ([], x) (\(~(a, b)) -> (x : a, b))) Nothing
+
+
+-- | Render SQL to send to PostgreSQL, without the indentation.
+renderSql :: Doc -> String
+renderSql = renderStyle style {mode = LeftMode}

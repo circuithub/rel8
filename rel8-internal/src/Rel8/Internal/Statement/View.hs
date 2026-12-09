@@ -25,6 +25,7 @@ import Text.PrettyPrint ( Doc, (<+>), ($$), text )
 import Rel8.Internal.Query ( Query )
 import Rel8.Internal.Schema.Name ( Selects )
 import Rel8.Internal.Schema.Table ( TableSchema )
+import Rel8.Internal.Statement ( renderSql )
 import Rel8.Internal.Statement.Insert ( ppInto )
 import Rel8.Internal.Statement.Select ( ppSelect )
 
@@ -68,7 +69,7 @@ createViewGeneric replace schema query =
     params = Hasql.noParams
     decode = Hasql.noResult
     prepare = False
-    sql = show doc
+    sql = renderSql doc
     doc = ppCreateView schema query replace
 
 
