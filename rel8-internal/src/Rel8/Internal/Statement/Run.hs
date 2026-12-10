@@ -18,7 +18,7 @@ import qualified Hasql.Statement as Hasql
 
 -- rel8
 import Rel8.Internal.Query (Query)
-import Rel8.Internal.Statement (Statement, ppDecodeStatement)
+import Rel8.Internal.Statement (Statement, ppDecodeStatement, renderSql)
 import Rel8.Internal.Statement.Rows (Rows (..))
 import Rel8.Internal.Statement.Select (ppSelect)
 import Rel8.Internal.Table.Serialize (Serializable)
@@ -37,7 +37,7 @@ makeRun rows statement = Hasql.Statement bytes params decode prepare
     bytes = encodeUtf8 $ Text.pack sql
     params = Hasql.noParams
     prepare = False
-    sql = show doc
+    sql = renderSql doc
     (doc, decode) = ppDecodeStatement ppSelect rows statement
 
 
